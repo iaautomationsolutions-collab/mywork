@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Automation Solutions - Company Brochure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004499;
+            --accent: #00d4aa;
+            --text: #1a1a2e;
+            --text-light: #4a4a6a;
+            --bg: #ffffff;
+            --bg-alt: #f0f4f8;
+            --border: #e1e8ed;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .brochure-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 25mm;
+            position: relative;
+            page-break-after: always;
+            overflow: hidden;
+        }
+
+        .page:last-child { page-break-after: auto; }
+
+        /* Cover Page */
+        .cover-page {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="70" cy="70" r="0.8" fill="rgba(255,255,255,0.06)"/></svg>');
+            background-size: 100px 100px;
+        }
+        .cover-content { position: relative; z-index: 1; }
+        .cover-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .cover-logo i { font-size: 3.5rem; color: var(--accent); }
+        .cover-tagline {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .cover-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 30px auto;
+            border-radius: 2px;
+        }
+        .cover-description {
+            font-size: 1.1rem;
+            max-width: 400px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        .cover-contact {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .cover-contact p {
+            font-size: 0.95rem;
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+        .cover-contact i {
+            margin-right: 10px;
+            color: var(--accent);
+            width: 20px;
+        }
+
+        /* Inner Pages */
+        .inner-page { background: white; }
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+        }
+        .page-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        .page-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0,102,204,0.05) 0%, rgba(0,212,170,0.05) 100%);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+        .highlight-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        /* Services Grid */
+        .services-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .service-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-alt);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .service-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 3px;
+        }
+        .service-item h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        .service-item p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Products Table */
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .products-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .products-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .products-table tr:nth-child(even) { background: var(--bg-alt); }
+        .products-table tr:hover { background: rgba(0,102,204,0.05); }
+
+        /* Training Cards */
+        .training-section {
+            margin-top: 20px;
+        }
+        .training-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .training-body {
+            background: var(--bg-alt);
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+        }
+        .course-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .course-row:last-child { border-bottom: none; }
+        .course-name { font-weight: 600; font-size: 0.95rem; }
+        .course-details {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .course-duration {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            background: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        .course-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        /* Industries */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .industry-box {
+            text-align: center;
+            padding: 20px 10px;
+            background: var(--bg-alt);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .industry-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .industry-box i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .industry-box h4 {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        /* Why Us */
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .why-item {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0,102,204,0.03) 0%, rgba(0,212,170,0.03) 100%);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .why-item i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        .why-item h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .why-item p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Contact Page */
+        .contact-page {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .contact-info-box h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        .contact-detail {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .contact-detail i {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-top: 3px;
+        }
+        .contact-detail h4 { font-size: 1rem; margin-bottom: 3px; }
+        .contact-detail p { font-size: 0.9rem; opacity: 0.9; }
+
+        .qr-section {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .qr-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: white;
+            margin: 0 auto 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 10px;
+        }
+        .qr-section p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Footer Note */
+        .footer-note {
+            position: absolute;
+            bottom: 20mm;
+            left: 25mm;
+            right: 25mm;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        .contact-page .footer-note {
+            color: rgba(255,255,255,0.7);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: white; padding: 0; }
+            .brochure-container { box-shadow: none; }
+            .page { page-break-after: always; }
+        }
+
+        /* Page number */
+        .page-number {
+            position: absolute;
+            bottom: 15mm;
+            right: 25mm;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            opacity: 0.6;
+        }
+        .contact-page .page-number { color: rgba(255,255,255,0.6); }
+    </style>
+</head>
+<body>
+    <div class="brochure-container">
+
+        <!-- Page 1: Cover -->
+        <div class="page cover-page">
+            <div class="cover-content">
+                <div class="cover-logo">
+                    <i class="fas fa-microchip"></i>
+                    INTELLIGENT<br>AUTOMATION
+                </div>
+                <div class="cover-divider"></div>
+                <p class="cover-tagline">Solutions Pvt. Ltd.</p>
+                <p class="cover-description">
+                    We engineer the bridge between industrial potential and intelligent reality. 
+                    From global PLC trading to complete IIoT ecosystems.
+                </p>
+                <div style="margin: 40px 0;">
+                    <span style="display: inline-block; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 20px; font-size: 0.9rem; margin: 5px;">Industrial Automation</span>
+                    <span style="display: inline-block; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 20px; font-size: 0.9rem; margin: 5px;">IIoT Solutions</span>
+                    <span style="display: inline-block; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 20px; font-size: 0.9rem; margin: 5px;">Machine Vision</span>
+                    <span style="display: inline-block; padding: 8px 20px; background: rgba(255,255,255,0.2); border-radius: 20px; font-size: 0.9rem; margin: 5px;">Training</span>
+                </div>
+                <div class="cover-contact">
+                    <p><i class="fas fa-map-marker-alt"></i> Shivalik Nagar, Haridwar, Uttarakhand</p>
+                    <p><i class="fas fa-phone"></i> +91 8476881300</p>
+                    <p><i class="fas fa-envelope"></i> ia.automationsolutions@gmail.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: About Us & Services -->
+        <div class="page inner-page">
+            <div class="page-header">
+                <i class="fas fa-info-circle"></i>
+                <h2>About Us</h2>
+            </div>
+            <p class="about-text">
+                <strong>Intelligent Automation Solutions</strong> is a full-spectrum automation and IIoT solutions agency based in Haridwar, Uttarakhand. We specialize in transforming industrial operations through cutting-edge technology, intelligent systems, and comprehensive automation services.
+            </p>
+            <p class="about-text">
+                From sourcing and trading PLC, automation, and control components globally — to designing complete intelligent ecosystems with AI-powered vision systems, real-time IIoT dashboards, and LLM-based cognitive support tools. We don't just sell components; we architect outcomes that learn, adapt, and scale.
+            </p>
+            <div class="highlight-box">
+                <p>"Where machines get smarter, and businesses get sharper."</p>
+            </div>
+
+            <div class="page-header" style="margin-top: 40px;">
+                <i class="fas fa-cogs"></i>
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-list">
+                <div class="service-item">
+                    <i class="fas fa-microchip"></i>
+                    <div>
+                        <h4>Industrial Automation</h4>
+                        <p>PLC programming, control panel manufacturing, SPM design & build</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-network-wired"></i>
+                    <div>
+                        <h4>IIoT & Smart Operations</h4>
+                        <p>Real-time dashboards, predictive analytics, cloud connectivity</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-eye"></i>
+                    <div>
+                        <h4>Machine Vision & Safety</h4>
+                        <p>AI defect detection, worker safety monitoring, precision inspection</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-brain"></i>
+                    <div>
+                        <h4>Cognitive AI Support</h4>
+                        <p>LLM training modules, real-time diagnostics, problem analysis</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-building"></i>
+                    <div>
+                        <h4>Workplace Automation</h4>
+                        <p>Office & factory workflow automation, manual task elimination</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <div>
+                        <h4>System Integration</h4>
+                        <p>Third-party hardware integration, legacy system modernization</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-tools"></i>
+                    <div>
+                        <h4>AMC & Maintenance</h4>
+                        <p>Annual maintenance contracts, preventive schedules, rapid response</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h4>Global Trade</h4>
+                        <p>Import/export of automation components, sensors, drives worldwide</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-number">2</div>
+        </div>
+
+        <!-- Page 3: Products & Training -->
+        <div class="page inner-page">
+            <div class="page-header">
+                <i class="fas fa-boxes"></i>
+                <h2>Products We Deal In</h2>
+            </div>
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Products</th>
+                        <th>Brands</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PLC & Controllers</strong></td>
+                        <td>PLC Modules, CPUs, I/O Cards, Communication Modules</td>
+                        <td>Siemens, Allen-Bradley, Mitsubishi, Delta, Omron</td>
+                    </tr>
+                    <tr>
+                        <td><strong>HMI & SCADA</strong></td>
+                        <td>Touch Panels, Industrial PCs, SCADA Software</td>
+                        <td>Siemens, Wonderware, Ignition, Schneider</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Drives & Motion</strong></td>
+                        <td>VFD, Servo Drives, Stepper Motors, CNC Controllers</td>
+                        <td>ABB, Siemens, Mitsubishi, Yaskawa</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sensors</strong></td>
+                        <td>Proximity, Photoelectric, Ultrasonic, Temperature, Pressure</td>
+                        <td>Omron, Sick, Pepperl+Fuchs, IFM</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vision Systems</strong></td>
+                        <td>Industrial Cameras, Lenses, Lighting, Vision Controllers</td>
+                        <td>Cognex, Keyence, Basler, Teledyne</td>
+                    </tr>
+                    <tr>
+                        <td><strong>IIoT Devices</strong></td>
+                        <td>Edge Gateways, Wireless Sensors, Protocol Converters</td>
+                        <td>Siemens, Advantech, Moxa, HMS</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Control Panels</strong></td>
+                        <td>VFD Panels, MCC, PCC, APFC, Custom Panels</td>
+                        <td>In-house Manufacturing</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="page-header" style="margin-top: 40px;">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Training Programs</h2>
+            </div>
+
+            <div class="training-section">
+                <div class="training-header">
+                    <i class="fas fa-industry"></i>
+                    For Industry Professionals
+                </div>
+                <div class="training-body">
+                    <div class="course-row">
+                        <span class="course-name">PLC Programming Fundamentals</span>
+                        <div class="course-details">
+                            <span class="course-duration">2 Months</span>
+                            <span class="course-price">₹15,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">Advanced PLC & Communication</span>
+                        <div class="course-details">
+                            <span class="course-duration">3 Months</span>
+                            <span class="course-price">₹25,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">SCADA & HMI Development</span>
+                        <div class="course-details">
+                            <span class="course-duration">2 Months</span>
+                            <span class="course-price">₹18,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">VFD, Drives & Servo Systems</span>
+                        <div class="course-details">
+                            <span class="course-duration">1.5 Months</span>
+                            <span class="course-price">₹12,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">Complete Automation Package</span>
+                        <div class="course-details">
+                            <span class="course-duration">6 Months</span>
+                            <span class="course-price">₹45,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="training-section" style="margin-top: 20px;">
+                <div class="training-header">
+                    <i class="fas fa-user-graduate"></i>
+                    Summer Training for Students
+                </div>
+                <div class="training-body">
+                    <div class="course-row">
+                        <span class="course-name">Introduction to Industrial Automation</span>
+                        <div class="course-details">
+                            <span class="course-duration">4 Weeks</span>
+                            <span class="course-price">₹8,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">PLC & SCADA Basics</span>
+                        <div class="course-details">
+                            <span class="course-duration">6 Weeks</span>
+                            <span class="course-price">₹12,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">IIoT & Smart Factory Concepts</span>
+                        <div class="course-details">
+                            <span class="course-duration">4 Weeks</span>
+                            <span class="course-price">₹10,000</span>
+                        </div>
+                    </div>
+                    <div class="course-row">
+                        <span class="course-name">Complete Summer Internship</span>
+                        <div class="course-details">
+                            <span class="course-duration">8 Weeks</span>
+                            <span class="course-price">₹18,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-number">3</div>
+        </div>
+
+        <!-- Page 4: Industries & Why Us -->
+        <div class="page inner-page">
+            <div class="page-header">
+                <i class="fas fa-industry"></i>
+                <h2>Industries We Serve</h2>
+            </div>
+            <div class="industries-grid">
+                <div class="industry-box">
+                    <i class="fas fa-car"></i>
+                    <h4>Automotive</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-pills"></i>
+                    <h4>Pharmaceutical</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-utensils"></i>
+                    <h4>Food Processing</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-tshirt"></i>
+                    <h4>Textiles</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-oil-can"></i>
+                    <h4>Oil & Gas</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-boxes"></i>
+                    <h4>Packaging</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-bolt"></i>
+                    <h4>Energy</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-hard-hat"></i>
+                    <h4>Construction</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-flask"></i>
+                    <h4>Chemical</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-tractor"></i>
+                    <h4>Agriculture</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-hospital"></i>
+                    <h4>Healthcare</h4>
+                </div>
+                <div class="industry-box">
+                    <i class="fas fa-laptop-code"></i>
+                    <h4>IT & Offices</h4>
+                </div>
+            </div>
+
+            <div class="page-header" style="margin-top: 40px;">
+                <i class="fas fa-star"></i>
+                <h2>Why Choose Us?</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <h4>Innovation First</h4>
+                        <p>Cutting-edge AI, LLM, and IIoT solutions tailored to your needs</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-handshake"></i>
+                    <div>
+                        <h4>End-to-End Service</h4>
+                        <p>From design to installation and AMC support</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Rapid Response</h4>
+                        <p>24/7 support with quick turnaround</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <h4>Proven Expertise</h4>
+                        <p>15+ years, 500+ successful projects</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>Expert Team</h4>
+                        <p>Certified engineers and automation specialists</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-globe-asia"></i>
+                    <div>
+                        <h4>Global Network</h4>
+                        <p>International suppliers and local support</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-number">4</div>
+        </div>
+
+        <!-- Page 5: Contact -->
+        <div class="page contact-page">
+            <div class="page-header" style="border-bottom-color: rgba(255,255,255,0.3);">
+                <i class="fas fa-phone-alt" style="color: var(--accent);"></i>
+                <h2 style="color: white;">Contact Us</h2>
+            </div>
+            <p style="text-align: center; font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px;">
+                Let's discuss how we can automate your success
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <h3>Reach Out</h3>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Shivalik Nagar, Haridwar<br>Uttarakhand, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone / WhatsApp</h4>
+                            <p>+91 8476881300</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>ia.automationsolutions@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sat: 9:00 AM - 7:00 PM<br>Sunday: Emergency Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-section">
+                    <h3>Scan to Connect</h3>
+                    <div class="qr-placeholder">
+                        <i class="fas fa-qrcode" style="font-size: 3rem; color: var(--primary);"></i><br>
+                        <span style="font-size: 0.7rem;">WhatsApp QR Code</span>
+                    </div>
+                    <p>Scan to chat on WhatsApp<br>or call +91 8476881300</p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <p style="font-size: 0.8rem; margin-bottom: 10px;">Follow Us</p>
+                        <div style="display: flex; justify-content: center; gap: 15px;">
+                            <i class="fab fa-linkedin" style="font-size: 1.5rem;"></i>
+                            <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i>
+                            <i class="fab fa-youtube" style="font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 10px; color: var(--accent);">
+                    INTELLIGENT AUTOMATION SOLUTIONS
+                </h3>
+                <p style="font-size: 1rem; opacity: 0.9;">Where machines get smarter, and businesses get sharper.</p>
+            </div>
+
+            <div class="footer-note" style="border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.6);">
+                © 2026 Intelligent Automation Solutions. All rights reserved.<br>
+                This brochure is for informational purposes. Specifications and prices subject to change.
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
